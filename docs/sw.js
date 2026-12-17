@@ -1,5 +1,5 @@
-/* Service Worker PWA cho "Ông Chủ bán Phone" — Network-First cho HTML & version.json để không bao giờ kẹt cache cũ! */
-const CACHE_NAME = 'zp-banphone-pwa-v1';
+/* Service Worker PWA cho "Ông Chủ bán Phone" — Network-First chuẩn cho HTML, không cache version.json */
+const CACHE_NAME = 'zp-banphone-pwa-v2';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -27,21 +27,30 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isDocOrVersion =
+  // Luôn đọc version.json trực tiếp từ mạng, tuyệt đối không lưu cache
+  if (url.pathname.endsWith('version.json')) {
+    event.respondWith(fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }));
+    return;
+  }
+
+  const isHtmlNav =
     req.mode === 'navigate' ||
     url.pathname.endsWith('/') ||
-    url.pathname.endsWith('index.html') ||
-    url.pathname.endsWith('version.json');
+    url.pathname.endsWith('index.html');
 
-  if (isDocOrVersion) {
+  if (isHtmlNav) {
+    // Truyền chuỗi req.url thay vì đối tượng Request mode='navigate' để tránh lỗi TypeError trên Chromium
+    const cleanCacheKey = self.location.origin + url.pathname;
     event.respondWith(
-      fetch(req, { cache: 'no-store' })
+      fetch(req.url, { cache: 'no-store', credentials: 'same-origin' })
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(cleanCacheKey, clone)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.match(cleanCacheKey).then((m) => m || caches.match(req)))
     );
     return;
   }

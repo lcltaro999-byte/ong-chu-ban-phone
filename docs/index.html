@@ -22,6 +22,26 @@
         s.setProperty('--safe-area-inset-left', Math.round((c.l || 0) * kx) + 'px');
       };
 
+      var SCALE_PRESETS = {
+        large:  { h: 452, minW: 960,  label: 'Cỡ: LỚN' },
+        xlarge: { h: 404, minW: 875,  label: 'Cỡ: RẤT LỚN' },
+        medium: { h: 525, minW: 1120, label: 'Cỡ: VỪA' }
+      };
+      var SCALE_ORDER = ['large', 'xlarge', 'medium'];
+
+      window.__zpGetUiScale = function () {
+        try {
+          var saved = localStorage.getItem('zp_banphone_ui_scale');
+          if (saved && SCALE_PRESETS[saved]) return saved;
+        } catch (e) {}
+        return 'large';
+      };
+
+      window.__zpGetUiScaleLabel = function () {
+        var k = window.__zpGetUiScale();
+        return SCALE_PRESETS[k].label;
+      };
+
       function applyMobileLandscapeViewport() {
         if (!meta) return;
         var ua = navigator.userAgent || '';
@@ -33,34 +53,50 @@
 
         if (!isNativeOrMobile) {
           root.classList.remove('zp-compact-landscape');
+          delete root.dataset.uiscale;
           return;
         }
 
+        var scaleKey = window.__zpGetUiScale();
+        var preset = SCALE_PRESETS[scaleKey] || SCALE_PRESETS.large;
         root.classList.add('zp-compact-landscape');
-        var sw = Math.max(screen.width || 800, screen.height || 360);
-        var sh = Math.max(1, Math.min(screen.width || 800, screen.height || 360));
-        var isPortraitWeb = !window.Capacitor && window.innerHeight > window.innerWidth && window.innerWidth < 680;
+        root.dataset.uiscale = scaleKey;
+
+        var rawMax = Math.max(screen.width || 821, screen.height || 369);
+        var rawMin = Math.max(1, Math.min(screen.width || 821, screen.height || 369));
+        var dpr = window.devicePixelRatio || 1;
+        var dpW = (rawMax > 1600 && dpr > 1.5) ? (rawMax / dpr) : rawMax;
+        var dpH = (rawMax > 1600 && dpr > 1.5) ? (rawMin / dpr) : rawMin;
+
+        var isPortraitWeb = !window.Capacitor && window.innerHeight > window.innerWidth && dpMinCheck(rawMin) < 680;
         if (isPortraitWeb) {
           meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
           return;
         }
 
-        var aspect = Math.min(2.45, Math.max(1.6, sw / sh));
-        var targetH = 664;
-        var targetW = Math.round(Math.max(1380, targetH * aspect));
-        meta.setAttribute('content', 'width=' + targetW + ', user-scalable=no, viewport-fit=cover');
+        var aspect = Math.min(2.45, Math.max(1.6, dpW / Math.max(1, dpH)));
+        var targetW = Math.round(Math.max(preset.minW, preset.h * aspect));
+        var sc = Math.max(0.25, Math.min(1.25, Number((dpW / targetW).toFixed(4))));
+        meta.setAttribute(
+          'content',
+          'width=' + targetW + ', initial-scale=' + sc + ', minimum-scale=' + sc + ', maximum-scale=' + sc + ', user-scalable=no, viewport-fit=cover'
+        );
 
         setTimeout(function () {
-          if (window.innerWidth > 0 && window.innerWidth < targetW - 40 && (window.Capacitor || window.innerWidth >= window.innerHeight)) {
-            var sc = Math.max(0.25, Math.min(1, Number((window.innerWidth / targetW).toFixed(4))));
-            meta.setAttribute(
-              'content',
-              'width=' + targetW + ', initial-scale=' + sc + ', minimum-scale=' + sc + ', maximum-scale=' + sc + ', user-scalable=no, viewport-fit=cover'
-            );
-          }
           window.__zpSyncSafeArea();
+          window.dispatchEvent(new Event('resize'));
         }, 60);
       }
+
+      function dpMinCheck(v) { return v; }
+
+      window.__zpCycleUiScale = function () {
+        var cur = window.__zpGetUiScale();
+        var next = SCALE_ORDER[(SCALE_ORDER.indexOf(cur) + 1) % SCALE_ORDER.length];
+        try { localStorage.setItem('zp_banphone_ui_scale', next); } catch (e) {}
+        applyMobileLandscapeViewport();
+        return SCALE_PRESETS[next].label;
+      };
 
       applyMobileLandscapeViewport();
       window.addEventListener('orientationchange', function () {
@@ -83,8 +119,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-CPYnMNIu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CrDYld7b.css">
+  <script type="module" crossorigin src="./assets/index-BaVwSVBi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C3y1LDSo.css">
 </head>
 <body>
   <div id="app">
@@ -227,12 +263,13 @@
 
       <div class="hud-right">
         <div class="view-mode-switch" id="view-mode-switch" title="Chuyển nhanh góc nhìn Cửa Hàng và Khu Phố Hub">
-          <button class="vms-btn active" id="btn-view-shop">🏪 Trong Tiệm</button>
-          <button class="vms-btn" id="btn-view-hub">🏙️ Khu Phố Hub</button>
+          <button class="vms-btn active" id="btn-view-shop">🏪 <span class="desk-only">Trong </span>Tiệm</button>
+          <button class="vms-btn" id="btn-view-hub">🏙️ Khu Phố<span class="desk-only"> Hub</span></button>
         </div>
-        <button class="icon-btn" id="btn-account" title="Tài khoản ZELDA CLOUD & Đổi tên cửa hiệu">☁️<span id="hud-acc-label">Tài khoản</span></button>
-        <button class="icon-btn" id="btn-giftcode" title="Nhập Giftcode nhận quà">🎁<span>Code</span></button>
-        <button class="icon-btn" id="btn-leaderboard" title="Bảng Xếp Hạng Đại Gia">🏆<span>BXH</span></button>
+        <button class="icon-btn scale-toggle-btn" id="btn-ui-scale" title="Đổi trực tiếp cỡ chữ & giao diện (Lớn / Rất Lớn / Vừa)">🔍<span id="hud-scale-lbl">Cỡ: LỚN</span></button>
+        <button class="icon-btn" id="btn-account" title="Tài khoản ZELDA CLOUD & Đổi tên cửa hiệu">☁️<span id="hud-acc-label" class="desk-only">Tài khoản</span></button>
+        <button class="icon-btn" id="btn-giftcode" title="Nhập Giftcode nhận quà">🎁<span class="desk-only">Code</span></button>
+        <button class="icon-btn" id="btn-leaderboard" title="Bảng Xếp Hạng Đại Gia">🏆<span class="desk-only">BXH</span></button>
         <button class="icon-btn" id="btn-sound" title="Bật / Tắt Nhạc Nền Lo-Fi & Âm Thanh">🎵</button>
       </div>
     </header>
@@ -248,7 +285,7 @@
       </div>
       <div class="side-panel-body">
         <div id="queue-list" class="queue-list"></div>
-        <button class="call-customer-btn" id="btn-call-customer">📢 Rao Quảng Cáo Gọi Khách</button>
+        <button class="call-customer-btn" id="btn-call-customer">📢 <span class="desk-only">Rao Quảng Cáo </span>Gọi Khách</button>
       </div>
     </aside>
 
@@ -319,7 +356,7 @@
       <button class="dock-btn" id="btn-open-livestream">
         <span class="dock-icon di-pink">🎥</span>
         <div class="dock-info">
-          <span class="dock-title">Live Bão Đơn</span>
+          <span class="dock-title">Live<span class="desk-only"> Bão</span> Đơn</span>
           <span class="dock-sub" id="dock-live-sub">Xả kho giá x1.28</span>
         </div>
       </button>
@@ -352,7 +389,7 @@
       <button class="dock-btn" id="btn-open-staff">
         <span class="dock-icon di-indigo">🛡️</span>
         <div class="dock-info">
-          <span class="dock-title">Nhân Sự & An Ninh</span>
+          <span class="dock-title">Nhân Sự<span class="desk-only"> & An Ninh</span></span>
           <span class="dock-sub" id="dock-staff-sub">Sales • Thợ • Bảo vệ</span>
         </div>
       </button>
@@ -360,7 +397,7 @@
       <button class="dock-btn" id="btn-open-mascot">
         <span class="dock-icon di-gold">🐱</span>
         <div class="dock-info">
-          <span class="dock-title">Mèo Lộc & NV</span>
+          <span class="dock-title">Mèo Lộc<span class="desk-only"> & NV</span></span>
           <span class="dock-sub" id="dock-cat-sub">Mèo C.1 • Thưởng</span>
         </div>
         <span class="dock-badge gold-badge hidden" id="badge-ach">!</span>
@@ -369,7 +406,7 @@
       <button class="dock-btn highlight-gold" id="btn-open-upgrade">
         <span class="dock-icon di-gold">🏢</span>
         <div class="dock-info">
-          <span class="dock-title">Nâng Cấp Tiệm</span>
+          <span class="dock-title">Nâng Cấp<span class="desk-only"> Tiệm</span></span>
           <span class="dock-sub" id="dock-upgrade-sub">Lên Cấp 2</span>
         </div>
       </button>
