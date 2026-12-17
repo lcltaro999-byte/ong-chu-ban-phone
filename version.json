@@ -1,24 +1,25 @@
 {
   "apk": {
-    "code": 2,
-    "name": "1.1",
+    "code": 3,
+    "name": "1.2",
     "url": "https://raw.githubusercontent.com/lcltaro999-byte/ong-chu-ban-phone/main/Ong-Chu-Ban-Phone.apk",
     "size": "6.5 MB",
     "force": false,
     "notes": [
-      "Tối ưu giao diện điện thoại ngang hiển thị gọn đủ 100% không cần cuộn hay kéo",
-      "Tự động căn vùng an toàn né camera đục lỗ & bo góc màn hình",
-      "Vào thẳng Showroom khi đã có tiệm lưu sẵn, bảng 5 Đời & 6 Nhân sự hiện trọn 1 khung hình"
+      "Giao diện điện thoại chữ to rõ dễ đọc, hiện gọn đủ 100% không cần cuộn",
+      "Thêm nút đổi trực tiếp 3 mức cỡ giao diện (Lớn / Rất Lớn / Vừa) góc trên màn hình",
+      "Sửa dứt điểm lỗi lặp thông báo cập nhật trên bản Web / PWA"
     ]
   },
   "web": {
-    "version": "1.1.1",
-    "url": "https://raw.githubusercontent.com/lcltaro999-byte/ong-chu-ban-phone/main/web/1.1.1.zip",
-    "minApk": 2,
-    "checksum": "8ab415d8a6fa565c28b4faa7253c03255c30e52f63a8105e24e870dc2d856c10",
+    "version": "1.2.0",
+    "url": "https://raw.githubusercontent.com/lcltaro999-byte/ong-chu-ban-phone/main/web/1.2.0.zip",
+    "minApk": 3,
+    "checksum": "5915cf0c965a2d159377fed347b34974849bd717d6ca8381a7f14de89bfe4ef2",
     "notes": [
-      "Sửa dứt điểm lỗi lặp thông báo cập nhật trên bản Web / PWA",
-      "Tối ưu chữ to rõ dễ đọc & nút đổi nhanh 3 mức cỡ giao diện trên điện thoại"
+      "Giao diện điện thoại chữ to rõ dễ đọc, hiện gọn đủ 100% không cần cuộn",
+      "Thêm nút đổi trực tiếp 3 mức cỡ giao diện (Lớn / Rất Lớn / Vừa) góc trên màn hình",
+      "Sửa dứt điểm lỗi lặp thông báo cập nhật trên bản Web / PWA"
     ],
     "date": "2026-12-17"
   }
