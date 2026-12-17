@@ -1,25 +1,25 @@
 {
   "apk": {
-    "code": 1,
-    "name": "1.0",
+    "code": 2,
+    "name": "1.1",
     "url": "https://raw.githubusercontent.com/lcltaro999-byte/ong-chu-ban-phone/main/Ong-Chu-Ban-Phone.apk",
     "size": "6.5 MB",
     "force": false,
     "notes": [
-      "Ra mắt chính thức Ông Chủ bán Phone 3D + 2D (Hệ sinh thái ZELDA PHONE)",
-      "Đồ họa 3D PBR Studio Reflection, 5 Đời Showroom, Khu Phố Hub & 6 Tính Năng Đế Chế",
-      "Hệ thống Cấp Độ Ông Chủ, Cân Bằng Kinh Tế & Tự Động Cập Nhật OTA / PWA"
+      "Tối ưu giao diện điện thoại ngang hiển thị gọn đủ 100% không cần cuộn hay kéo",
+      "Tự động căn vùng an toàn né camera đục lỗ & bo góc màn hình",
+      "Vào thẳng Showroom khi đã có tiệm lưu sẵn, bảng 5 Đời & 6 Nhân sự hiện trọn 1 khung hình"
     ]
   },
   "web": {
-    "version": "1.0.0",
-    "url": "https://raw.githubusercontent.com/lcltaro999-byte/ong-chu-ban-phone/main/web/1.0.0.zip",
-    "minApk": 1,
-    "checksum": "ef6d8a6f0a0d545b43bb69698252246e889db49d4b00fbf9aac8fdd783b0f148",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/lcltaro999-byte/ong-chu-ban-phone/main/web/1.1.0.zip",
+    "minApk": 2,
+    "checksum": "8cdb804ed582e5043a4a5ba4ad63ef77b3d0351d6b154a907c5dd06e71c0c67d",
     "notes": [
-      "Ra mắt chính thức Ông Chủ bán Phone 3D + 2D (Hệ sinh thái ZELDA PHONE)",
-      "Đồ họa 3D PBR Studio Reflection, 5 Đời Showroom, Khu Phố Hub & 6 Tính Năng Đế Chế",
-      "Hệ thống Cấp Độ Ông Chủ, Cân Bằng Kinh Tế & Tự Động Cập Nhật OTA / PWA"
+      "Tối ưu giao diện điện thoại ngang hiển thị gọn đủ 100% không cần cuộn hay kéo",
+      "Tự động căn vùng an toàn né camera đục lỗ & bo góc màn hình",
+      "Vào thẳng Showroom khi đã có tiệm lưu sẵn, bảng 5 Đời & 6 Nhân sự hiện trọn 1 khung hình"
     ],
     "date": "2026-12-17"
   }

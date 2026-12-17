@@ -2,7 +2,75 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta id="zp-viewport" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <script>
+    (function () {
+      var meta = document.getElementById('zp-viewport');
+      var root = document.documentElement;
+
+      window.__zpSyncSafeArea = function () {
+        var c = window.__zpRawCutout;
+        if (!c) return;
+        var vw = window.innerWidth || 1440;
+        var vh = window.innerHeight || 664;
+        var kx = vw / Math.max(1, c.pw || vw);
+        var ky = vh / Math.max(1, c.ph || vh);
+        var s = root.style;
+        s.setProperty('--safe-area-inset-top', Math.round((c.t || 0) * ky) + 'px');
+        s.setProperty('--safe-area-inset-right', Math.round((c.r || 0) * kx) + 'px');
+        s.setProperty('--safe-area-inset-bottom', Math.round((c.b || 0) * ky) + 'px');
+        s.setProperty('--safe-area-inset-left', Math.round((c.l || 0) * kx) + 'px');
+      };
+
+      function applyMobileLandscapeViewport() {
+        if (!meta) return;
+        var ua = navigator.userAgent || '';
+        var isNativeOrMobile =
+          Boolean(window.Capacitor) ||
+          /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+          Math.min(screen.width || 9999, screen.height || 9999) < 680 ||
+          ((navigator.maxTouchPoints || 0) > 0 && Math.max(screen.width || 9999, screen.height || 9999) < 1380);
+
+        if (!isNativeOrMobile) {
+          root.classList.remove('zp-compact-landscape');
+          return;
+        }
+
+        root.classList.add('zp-compact-landscape');
+        var sw = Math.max(screen.width || 800, screen.height || 360);
+        var sh = Math.max(1, Math.min(screen.width || 800, screen.height || 360));
+        var isPortraitWeb = !window.Capacitor && window.innerHeight > window.innerWidth && window.innerWidth < 680;
+        if (isPortraitWeb) {
+          meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
+          return;
+        }
+
+        var aspect = Math.min(2.45, Math.max(1.6, sw / sh));
+        var targetH = 664;
+        var targetW = Math.round(Math.max(1380, targetH * aspect));
+        meta.setAttribute('content', 'width=' + targetW + ', user-scalable=no, viewport-fit=cover');
+
+        setTimeout(function () {
+          if (window.innerWidth > 0 && window.innerWidth < targetW - 40 && (window.Capacitor || window.innerWidth >= window.innerHeight)) {
+            var sc = Math.max(0.25, Math.min(1, Number((window.innerWidth / targetW).toFixed(4))));
+            meta.setAttribute(
+              'content',
+              'width=' + targetW + ', initial-scale=' + sc + ', minimum-scale=' + sc + ', maximum-scale=' + sc + ', user-scalable=no, viewport-fit=cover'
+            );
+          }
+          window.__zpSyncSafeArea();
+        }, 60);
+      }
+
+      applyMobileLandscapeViewport();
+      window.addEventListener('orientationchange', function () {
+        setTimeout(applyMobileLandscapeViewport, 120);
+      });
+      window.addEventListener('resize', function () {
+        window.__zpSyncSafeArea();
+      });
+    })();
+  </script>
   <meta name="theme-color" content="#0b0b0d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -15,8 +83,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-qgrrsir-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C_ny1mOe.css">
+  <script type="module" crossorigin src="./assets/index-CPYnMNIu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CrDYld7b.css">
 </head>
 <body>
   <div id="app">
