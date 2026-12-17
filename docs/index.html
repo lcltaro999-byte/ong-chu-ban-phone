@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ông Chủ Phone" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Ông Chủ bán Phone — ZELDA PHONE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-qgrrsir-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C_ny1mOe.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ===================== 1. MÀN HÌNH LOADING LÚC VÀO GAME ===================== -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-grid-bg"></div>
+      <div class="loading-beam"></div>
+      <div class="loading-content">
+        <img src="assets/logo.png" alt="ZELDA PHONE" class="loading-logo" onerror="this.style.display='none'" />
+        <div class="loading-badge">HỆ SINH THÁI WEB & GAME ZELDA PHONE</div>
+        <h1 class="loading-title">ÔNG CHỦ BÁN PHONE</h1>
+        <p class="loading-subtitle">Soi Bệnh Máy Cũ • Tự Tay Tân Trang • Xây Đế Chế Showroom 3D</p>
+
+        <div class="loading-bar-box">
+          <div class="loading-bar-track">
+            <div class="loading-bar-fill" id="loading-bar-fill"></div>
+          </div>
+          <div class="loading-status-row">
+            <span id="loading-step-text">Đang khởi tạo không gian Showroom 3D...</span>
+            <strong id="loading-pct-text">0%</strong>
+          </div>
+        </div>
+
+        <div class="loading-tip" id="loading-tip">
+          💡 Mẹo nghề: Rà kính lúp bắt trúng càng nhiều bệnh ẩn, khách thuốc máy càng rén và bớt giá cực sâu!
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 2. SẢNH ĐĂNG NHẬP & ĐẶT TÊN CỬA HIỆU ===================== -->
+    <div id="gateway-screen" class="gateway-screen hidden">
+      <div class="gateway-card">
+        <div class="gateway-header">
+          <img src="assets/logo.png" alt="ZELDA PHONE" class="gateway-logo" onerror="this.style.display='none'" />
+          <div>
+            <h2 class="gateway-main-title">SẢNH KHAI TRƯƠNG & ĐĂNG NHẬP</h2>
+            <p class="gateway-main-sub">Đồng bộ tài khoản ZELDA CLOUD và tự đặt biển hiệu cửa hàng của riêng bạn</p>
+          </div>
+        </div>
+
+        <div class="gateway-columns">
+          <!-- Cột Trái: Đăng nhập / Đăng ký ZELDA CLOUD -->
+          <div class="gw-panel" id="gw-auth-panel">
+            <!-- Nội dung được render động theo trạng thái đăng nhập -->
+          </div>
+
+          <!-- Cột Phải: Tự Đặt Tên Cửa Hiệu & Xem Trước Biển LED 3D -->
+          <div class="gw-panel gw-shop-panel">
+            <div class="gw-section-tag">🏛️ BIỂN HIỆU SHOWROOM 3D CỦA BẠN</div>
+
+            <div class="live-sign-preview">
+              <div class="lsp-led-line"></div>
+              <div class="lsp-title" id="gw-sign-preview">TIỆM MÁY CỦA BẠN</div>
+              <div class="lsp-sub">MUA BÁN • THU CŨ ĐỔI MỚI • SỬA CHỮA UY TÍN</div>
+              <div class="lsp-led-line"></div>
+            </div>
+
+            <div class="gw-field">
+              <label for="gw-shop-input">Tên Cửa Hiệu (Hiện trực tiếp lên biển LED 3D trong tiệm):</label>
+              <input id="gw-shop-input" type="text" maxlength="20" placeholder="VD: HOÀNG MOBILE, TÁO SÀI GÒN..." />
+            </div>
+
+            <div class="gw-field">
+              <label for="gw-owner-input">Danh Xưng Ông Chủ:</label>
+              <input id="gw-owner-input" type="text" maxlength="20" placeholder="VD: Ông Chủ Tí, Tổng Tài Minh..." />
+            </div>
+
+            <button class="gw-enter-btn" id="btn-enter-showroom">
+              🚀 MỞ CỬA ĐÓN KHÁCH — VÀO TIỆM NGAY!
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 3. KHÔNG GIAN GAME CHÍNH ===================== -->
+    <div id="city-backdrop" aria-hidden="true"></div>
+    <canvas id="showroom-canvas"></canvas>
+    <div id="floating-labels"></div>
+
+    <!-- Thanh HUD Trên Cùng -->
+    <header id="top-hud">
+      <div class="hud-left">
+        <div class="brand-pill" id="btn-shop-profile" title="Bấm để đổi Tên Cửa Hiệu & Ông Chủ">
+          <img src="assets/logo.png" alt="ZELDA PHONE" class="hud-logo" onerror="this.style.display='none'" />
+          <div class="brand-texts">
+            <span class="game-title" id="hud-shop-brand">ÔNG CHỦ BÁN PHONE</span>
+            <span class="shop-tier-badge" id="hud-tier-name">Cấp 1 • Tiệm Nhỏ Khởi Nghiệp</span>
+          </div>
+        </div>
+
+        <div class="stat-pill gold-pill" id="btn-open-finance" style="cursor:pointer;" title="Bấm mở Trung Tâm Tài Chính: Chi phí mặt bằng, Lương nhân viên, Thuế, Vay vốn & Độ khó">
+          <span class="stat-icon">🪙</span>
+          <div>
+            <div class="stat-label">VỐN 💼 <small id="hud-overhead-tag" class="hud-overhead-tag">-1.800K/ng</small></div>
+            <div class="stat-value" id="hud-money">45.000K</div>
+          </div>
+        </div>
+
+        <div class="stat-pill star-pill" title="Uy tín cửa hàng (càng cao càng nhiều khách VIP)">
+          <span class="stat-icon">⭐</span>
+          <div>
+            <div class="stat-label">UY TÍN</div>
+            <div class="stat-value" id="hud-rep">4.6 ★</div>
+          </div>
+        </div>
+
+        <div class="stat-pill day-pill" id="btn-next-day" style="cursor:pointer;" title="Bấm để chuyển nhanh qua Ngày Mới & Đổi sóng thị trường">
+          <span class="stat-icon">📅</span>
+          <div>
+            <div class="stat-label"><span id="hud-day">NGÀY 1</span> <u style="color:var(--gold-bright);margin-left:2px;">⏭</u></div>
+            <div class="stat-value" id="hud-revenue">DT: 0K</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="sub-top-strip">
+        <button type="button" id="level-hud-pill" title="Bấm xem Cấp Độ Ông Chủ, Danh Hiệu & Phần Thưởng Thăng Cấp">
+          <span class="lhp-badge" id="hud-lv-num">LV.1</span>
+          <div class="lhp-info">
+            <div class="lhp-top">
+              <span id="hud-lv-title">🌱 Thợ Học Việc</span>
+              <small id="hud-lv-exp">0/100 EXP</small>
+            </div>
+            <div class="lhp-bar"><i id="hud-lv-fill" style="width:0%"></i></div>
+          </div>
+          <em id="hud-exp-pop" class="lhp-pop hidden">+25 EXP</em>
+        </button>
+
+        <button type="button" id="btn-daily-missions" class="daily-mission-pill" title="Bấm xem Chỉ Tiêu Kinh Doanh Ngày & Chuỗi Hồng Phát (-10% Thuế)">
+          <span id="hud-mission-txt">🎯 0/2</span>
+          <b id="hud-streak-txt">🔥0</b>
+        </button>
+
+        <div class="market-ticker" id="market-ticker" title="Biến động giá thị trường hôm nay (Có ngày Sốt Giá & ngày Bão Thử Thách)">
+          <span class="ticker-tag" id="hud-ticker-tag">🔥 THỊ TRƯỜNG</span>
+          <div class="ticker-wrap"><span class="ticker-text" id="hud-market-news">Dòng Táo Khuyết hôm nay khan hàng: Giá bán +22%!</span></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="view-mode-switch" id="view-mode-switch" title="Chuyển nhanh góc nhìn Cửa Hàng và Khu Phố Hub">
+          <button class="vms-btn active" id="btn-view-shop">🏪 Trong Tiệm</button>
+          <button class="vms-btn" id="btn-view-hub">🏙️ Khu Phố Hub</button>
+        </div>
+        <button class="icon-btn" id="btn-account" title="Tài khoản ZELDA CLOUD & Đổi tên cửa hiệu">☁️<span id="hud-acc-label">Tài khoản</span></button>
+        <button class="icon-btn" id="btn-giftcode" title="Nhập Giftcode nhận quà">🎁<span>Code</span></button>
+        <button class="icon-btn" id="btn-leaderboard" title="Bảng Xếp Hạng Đại Gia">🏆<span>BXH</span></button>
+        <button class="icon-btn" id="btn-sound" title="Bật / Tắt Nhạc Nền Lo-Fi & Âm Thanh">🎵</button>
+      </div>
+    </header>
+
+    <!-- Cột Thông Báo Khách Đang Đợi Ở Quầy (Bên Trái) -->
+    <aside id="customer-queue-panel">
+      <div class="queue-header" id="header-toggle-queue" title="Bấm để thu gọn / mở rộng">
+        <span>🛎️ KHÁCH TẠI QUẦY</span>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span class="queue-count" id="queue-count">0/3</span>
+          <button class="panel-collapse-btn" id="btn-toggle-queue" type="button" aria-label="Thu gọn">▾</button>
+        </div>
+      </div>
+      <div class="side-panel-body">
+        <div id="queue-list" class="queue-list"></div>
+        <button class="call-customer-btn" id="btn-call-customer">📢 Rao Quảng Cáo Gọi Khách</button>
+      </div>
+    </aside>
+
+    <!-- Khung Thông Tin Kệ Bán 3D Nhỏ Gọn (Bên Phải) -->
+    <aside id="shelf-status-panel">
+      <div class="queue-header" id="header-toggle-shelves" title="Bấm để thu gọn / mở rộng">
+        <span>📱 TỦ KÍNH 3D</span>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span class="queue-count" id="shelf-count">0/2</span>
+          <button class="panel-collapse-btn" id="btn-toggle-shelves" type="button" aria-label="Thu gọn">▾</button>
+        </div>
+      </div>
+      <div class="side-panel-body">
+        <div class="shelf-pricing-bar" id="shelf-pricing-bar" title="Đổi nhanh Chiến Lược Giá Bán Kệ 3D">
+          <button type="button" class="spb-btn" data-pmode="clearance" title="Xả Vốn: -12% Giá • Khách chốt nhanh x1.65">🔥 Xả</button>
+          <button type="button" class="spb-btn active" data-pmode="standard" title="Giá Chuẩn: 100% Giá • Tốc độ chuẩn">⚖️ Chuẩn</button>
+          <button type="button" class="spb-btn" data-pmode="premium" title="Lời Cao: +16% Giá • Kén khách x0.58 (Cần ≥4.3★)">💎 Cao</button>
+        </div>
+        <div id="shelf-mini-list" class="shelf-mini-list"></div>
+      </div>
+    </aside>
+
+    <!-- Thanh Tác Vụ Nhanh 6 Tính Năng Đế Chế ZP (Nằm gọn trên mặt đường trước Dock dưới) -->
+    <div id="empire-quick-bar">
+      <button class="eqb-pill" id="btn-qf-custom" title="Xưởng Độ Vỏ Custom 24K / Lưng Trong Suốt RGB">
+        <span>🎨</span><b>Độ Vỏ Custom</b><i id="eqb-custom-sub">0/6 Bộ</i>
+      </button>
+      <button class="eqb-pill" id="btn-qf-rival" title="Đại Chiến Tiệm Đối Thủ Bên Kia Đường">
+        <span>⚔️</span><b>Đối Thủ Phố</b><i id="eqb-rival-sub">Ổn định</i>
+        <em class="eqb-dot hidden" id="badge-rival-alert">!</em>
+      </button>
+      <button class="eqb-pill" id="btn-qf-rescue" title="Phòng Lab Cấp Cứu Dữ Liệu Khẩn Cấp">
+        <span>🧪</span><b>Cứu Chip Khẩn</b><i id="eqb-rescue-sub">Sẵn sàng</i>
+        <em class="eqb-dot red-pulse hidden" id="badge-rescue-sos">SOS</em>
+      </button>
+      <button class="eqb-pill" id="btn-qf-night" title="Đổi Chu Kỳ Ngày/Đêm Neon & Mở Đêm Xếp Hàng Siêu Phẩm">
+        <span id="eqb-time-icon">🌅</span><b id="eqb-time-lbl">Hoàng Hôn</b><i id="eqb-launch-sub">Mở Bán</i>
+      </button>
+      <button class="eqb-pill" id="btn-qf-franchise" title="Bản Đồ Mở Chuỗi Chi Nhánh Toàn Quốc">
+        <span>🗺️</span><b>Chi Nhánh VN</b><i id="eqb-fran-sub">0/5 TP</i>
+      </button>
+      <button class="eqb-pill" id="btn-qf-vipcrm" title="Sổ Danh Bạ Khách Ruột VIP & Đơn Đặt Trước">
+        <span>📒</span><b>Khách Ruột VIP</b><i id="eqb-vip-sub">0 đơn đặt</i>
+        <em class="eqb-dot hidden" id="badge-vip-order">!</em>
+      </button>
+    </div>
+
+    <!-- Thanh Công Cụ Quản Lý Dưới Cùng (Đầy đủ tính năng cốt lõi + 6 tính năng mới!) -->
+    <nav id="bottom-dock">
+      <button class="dock-btn" id="btn-open-inventory">
+        <span class="dock-icon di-blue">🛠️</span>
+        <div class="dock-info">
+          <span class="dock-title">Kho & Sửa</span>
+          <span class="dock-sub" id="dock-inv-sub">0 máy</span>
+        </div>
+        <span class="dock-badge hidden" id="badge-broken">0</span>
+      </button>
+
+      <button class="dock-btn" id="btn-open-wholesale">
+        <span class="dock-icon di-amber">📦</span>
+        <div class="dock-info">
+          <span class="dock-title">Thùng Sỉ</span>
+          <span class="dock-sub">Khui lô mù</span>
+        </div>
+        <span class="dock-badge gold-badge hidden" id="badge-freebox">QUÀ</span>
+      </button>
+
+      <button class="dock-btn" id="btn-open-livestream">
+        <span class="dock-icon di-pink">🎥</span>
+        <div class="dock-info">
+          <span class="dock-title">Live Bão Đơn</span>
+          <span class="dock-sub" id="dock-live-sub">Xả kho giá x1.28</span>
+        </div>
+      </button>
+
+      <button class="dock-btn" id="btn-open-accessories">
+        <span class="dock-icon di-green">📱</span>
+        <div class="dock-info">
+          <span class="dock-title">Phụ Kiện</span>
+          <span class="dock-sub" id="dock-acc-sub">+0K / 4s</span>
+        </div>
+      </button>
+
+      <button class="dock-btn" id="btn-open-auction">
+        <span class="dock-icon di-purple">🔨</span>
+        <div class="dock-info">
+          <span class="dock-title">Đấu Giá</span>
+          <span class="dock-sub">Máy hiếm 24K</span>
+        </div>
+      </button>
+
+      <button class="dock-btn" id="btn-open-installment">
+        <span class="dock-icon di-cyan">💳</span>
+        <div class="dock-info">
+          <span class="dock-title">Trả Góp</span>
+          <span class="dock-sub" id="dock-inst-sub">Sổ công nợ</span>
+        </div>
+        <span class="dock-badge hidden" id="badge-late-debt">!</span>
+      </button>
+
+      <button class="dock-btn" id="btn-open-staff">
+        <span class="dock-icon di-indigo">🛡️</span>
+        <div class="dock-info">
+          <span class="dock-title">Nhân Sự & An Ninh</span>
+          <span class="dock-sub" id="dock-staff-sub">Sales • Thợ • Bảo vệ</span>
+        </div>
+      </button>
+
+      <button class="dock-btn" id="btn-open-mascot">
+        <span class="dock-icon di-gold">🐱</span>
+        <div class="dock-info">
+          <span class="dock-title">Mèo Lộc & NV</span>
+          <span class="dock-sub" id="dock-cat-sub">Mèo C.1 • Thưởng</span>
+        </div>
+        <span class="dock-badge gold-badge hidden" id="badge-ach">!</span>
+      </button>
+
+      <button class="dock-btn highlight-gold" id="btn-open-upgrade">
+        <span class="dock-icon di-gold">🏢</span>
+        <div class="dock-info">
+          <span class="dock-title">Nâng Cấp Tiệm</span>
+          <span class="dock-sub" id="dock-upgrade-sub">Lên Cấp 2</span>
+        </div>
+      </button>
+    </nav>
+
+    <div id="toast-container"></div>
+
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div id="modal-card" class="modal-card">
+        <button id="modal-close" class="modal-close" aria-label="Đóng">✕</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <div id="rotate-hint">
+      <div class="rotate-box">
+        <div class="rotate-icon">📱↻</div>
+        <h3>Xoay ngang điện thoại để ngắm trọn Showroom 3D!</h3>
+        <button id="btn-dismiss-rotate">Vẫn chơi ở khung hiện tại</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
