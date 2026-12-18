@@ -2,125 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta id="zp-viewport" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <script>
-    (function () {
-      var meta = document.getElementById('zp-viewport');
-      var root = document.documentElement;
-
-      window.__zpSyncSafeArea = function () {
-        var c = window.__zpRawCutout;
-        if (!c) return;
-        var vw = window.innerWidth || 1440;
-        var vh = window.innerHeight || 664;
-        var kx = vw / Math.max(1, c.pw || vw);
-        var ky = vh / Math.max(1, c.ph || vh);
-        var s = root.style;
-        s.setProperty('--safe-area-inset-top', Math.round((c.t || 0) * ky) + 'px');
-        s.setProperty('--safe-area-inset-right', Math.round((c.r || 0) * kx) + 'px');
-        s.setProperty('--safe-area-inset-bottom', Math.round((c.b || 0) * ky) + 'px');
-        s.setProperty('--safe-area-inset-left', Math.round((c.l || 0) * kx) + 'px');
-      };
-
-      var SCALE_PRESETS = {
-        large:  { h: 452, minW: 960,  label: 'Cỡ: LỚN' },
-        xlarge: { h: 404, minW: 875,  label: 'Cỡ: RẤT LỚN' },
-        medium: { h: 525, minW: 1120, label: 'Cỡ: VỪA' }
-      };
-      var SCALE_ORDER = ['large', 'xlarge', 'medium'];
-
-      window.__zpGetUiScale = function () {
-        try {
-          var saved = localStorage.getItem('zp_banphone_ui_scale');
-          if (saved && SCALE_PRESETS[saved]) return saved;
-        } catch (e) {}
-        return 'large';
-      };
-
-      window.__zpGetUiScaleLabel = function () {
-        var k = window.__zpGetUiScale();
-        return SCALE_PRESETS[k].label;
-      };
-
-      function applyMobileLandscapeViewport() {
-        if (!meta) return;
-        var ua = navigator.userAgent || '';
-        var isNativeOrMobile =
-          Boolean(window.Capacitor) ||
-          /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
-          Math.min(screen.width || 9999, screen.height || 9999) < 680 ||
-          ((navigator.maxTouchPoints || 0) > 0 && Math.max(screen.width || 9999, screen.height || 9999) < 1380);
-
-        if (!isNativeOrMobile) {
-          root.classList.remove('zp-compact-landscape');
-          delete root.dataset.uiscale;
-          return;
-        }
-
-        var scaleKey = window.__zpGetUiScale();
-        var preset = SCALE_PRESETS[scaleKey] || SCALE_PRESETS.large;
-        root.classList.add('zp-compact-landscape');
-        root.dataset.uiscale = scaleKey;
-
-        var rawMax = Math.max(screen.width || 821, screen.height || 369);
-        var rawMin = Math.max(1, Math.min(screen.width || 821, screen.height || 369));
-        var dpr = window.devicePixelRatio || 1;
-        var dpW = (rawMax > 1600 && dpr > 1.5) ? (rawMax / dpr) : rawMax;
-        var dpH = (rawMax > 1600 && dpr > 1.5) ? (rawMin / dpr) : rawMin;
-
-        var isPortraitWeb = !window.Capacitor && window.innerHeight > window.innerWidth && dpMinCheck(rawMin) < 680;
-        if (isPortraitWeb) {
-          meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
-          return;
-        }
-
-        var aspect = Math.min(2.45, Math.max(1.6, dpW / Math.max(1, dpH)));
-        var targetW = Math.round(Math.max(preset.minW, preset.h * aspect));
-        var sc = Math.max(0.25, Math.min(1.25, Number((dpW / targetW).toFixed(4))));
-        meta.setAttribute(
-          'content',
-          'width=' + targetW + ', initial-scale=' + sc + ', minimum-scale=' + sc + ', maximum-scale=' + sc + ', user-scalable=no, viewport-fit=cover'
-        );
-
-        setTimeout(function () {
-          window.__zpSyncSafeArea();
-          window.dispatchEvent(new Event('resize'));
-        }, 60);
-      }
-
-      function dpMinCheck(v) { return v; }
-
-      window.__zpCycleUiScale = function () {
-        var cur = window.__zpGetUiScale();
-        var next = SCALE_ORDER[(SCALE_ORDER.indexOf(cur) + 1) % SCALE_ORDER.length];
-        try { localStorage.setItem('zp_banphone_ui_scale', next); } catch (e) {}
-        applyMobileLandscapeViewport();
-        return SCALE_PRESETS[next].label;
-      };
-
-      applyMobileLandscapeViewport();
-      window.addEventListener('orientationchange', function () {
-        setTimeout(applyMobileLandscapeViewport, 120);
-      });
-      window.addEventListener('resize', function () {
-        window.__zpSyncSafeArea();
-      });
-    })();
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0b0d" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Ông Chủ Phone" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>Ông Chủ bán Phone — ZELDA PHONE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-Zfodlf0j.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C3y1LDSo.css">
+  <script type="module" crossorigin src="./assets/index-BoqEDlq8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-PehPi0iC.css">
 </head>
 <body>
   <div id="app">
@@ -263,13 +154,12 @@
 
       <div class="hud-right">
         <div class="view-mode-switch" id="view-mode-switch" title="Chuyển nhanh góc nhìn Cửa Hàng và Khu Phố Hub">
-          <button class="vms-btn active" id="btn-view-shop">🏪 <span class="desk-only">Trong </span>Tiệm</button>
-          <button class="vms-btn" id="btn-view-hub">🏙️ Khu Phố<span class="desk-only"> Hub</span></button>
+          <button class="vms-btn active" id="btn-view-shop">🏪 Trong Tiệm</button>
+          <button class="vms-btn" id="btn-view-hub">🏙️ Khu Phố Hub</button>
         </div>
-        <button class="icon-btn scale-toggle-btn" id="btn-ui-scale" title="Đổi trực tiếp cỡ chữ & giao diện (Lớn / Rất Lớn / Vừa)">🔍<span id="hud-scale-lbl">Cỡ: LỚN</span></button>
-        <button class="icon-btn" id="btn-account" title="Tài khoản ZELDA CLOUD & Đổi tên cửa hiệu">☁️<span id="hud-acc-label" class="desk-only">Tài khoản</span></button>
-        <button class="icon-btn" id="btn-giftcode" title="Nhập Giftcode nhận quà">🎁<span class="desk-only">Code</span></button>
-        <button class="icon-btn" id="btn-leaderboard" title="Bảng Xếp Hạng Đại Gia">🏆<span class="desk-only">BXH</span></button>
+        <button class="icon-btn" id="btn-account" title="Tài khoản ZELDA CLOUD & Đổi tên cửa hiệu">☁️<span id="hud-acc-label">Tài khoản</span></button>
+        <button class="icon-btn" id="btn-giftcode" title="Nhập Giftcode nhận quà">🎁<span>Code</span></button>
+        <button class="icon-btn" id="btn-leaderboard" title="Bảng Xếp Hạng Đại Gia">🏆<span>BXH</span></button>
         <button class="icon-btn" id="btn-sound" title="Bật / Tắt Nhạc Nền Lo-Fi & Âm Thanh">🎵</button>
       </div>
     </header>
@@ -285,7 +175,7 @@
       </div>
       <div class="side-panel-body">
         <div id="queue-list" class="queue-list"></div>
-        <button class="call-customer-btn" id="btn-call-customer">📢 <span class="desk-only">Rao Quảng Cáo </span>Gọi Khách</button>
+        <button class="call-customer-btn" id="btn-call-customer">📢 Rao Quảng Cáo Gọi Khách</button>
       </div>
     </aside>
 
@@ -356,7 +246,7 @@
       <button class="dock-btn" id="btn-open-livestream">
         <span class="dock-icon di-pink">🎥</span>
         <div class="dock-info">
-          <span class="dock-title">Live<span class="desk-only"> Bão</span> Đơn</span>
+          <span class="dock-title">Live Bão Đơn</span>
           <span class="dock-sub" id="dock-live-sub">Xả kho giá x1.28</span>
         </div>
       </button>
@@ -389,7 +279,7 @@
       <button class="dock-btn" id="btn-open-staff">
         <span class="dock-icon di-indigo">🛡️</span>
         <div class="dock-info">
-          <span class="dock-title">Nhân Sự<span class="desk-only"> & An Ninh</span></span>
+          <span class="dock-title">Nhân Sự & An Ninh</span>
           <span class="dock-sub" id="dock-staff-sub">Sales • Thợ • Bảo vệ</span>
         </div>
       </button>
@@ -397,7 +287,7 @@
       <button class="dock-btn" id="btn-open-mascot">
         <span class="dock-icon di-gold">🐱</span>
         <div class="dock-info">
-          <span class="dock-title">Mèo Lộc<span class="desk-only"> & NV</span></span>
+          <span class="dock-title">Mèo Lộc & NV</span>
           <span class="dock-sub" id="dock-cat-sub">Mèo C.1 • Thưởng</span>
         </div>
         <span class="dock-badge gold-badge hidden" id="badge-ach">!</span>
@@ -406,7 +296,7 @@
       <button class="dock-btn highlight-gold" id="btn-open-upgrade">
         <span class="dock-icon di-gold">🏢</span>
         <div class="dock-info">
-          <span class="dock-title">Nâng Cấp<span class="desk-only"> Tiệm</span></span>
+          <span class="dock-title">Nâng Cấp Tiệm</span>
           <span class="dock-sub" id="dock-upgrade-sub">Lên Cấp 2</span>
         </div>
       </button>
@@ -418,14 +308,6 @@
       <div id="modal-card" class="modal-card">
         <button id="modal-close" class="modal-close" aria-label="Đóng">✕</button>
         <div id="modal-body"></div>
-      </div>
-    </div>
-
-    <div id="rotate-hint">
-      <div class="rotate-box">
-        <div class="rotate-icon">📱↻</div>
-        <h3>Xoay ngang điện thoại để ngắm trọn Showroom 3D!</h3>
-        <button id="btn-dismiss-rotate">Vẫn chơi ở khung hiện tại</button>
       </div>
     </div>
   </div>

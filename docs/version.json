@@ -1,26 +1,9 @@
 {
-  "apk": {
-    "code": 3,
-    "name": "1.2",
-    "url": "https://raw.githubusercontent.com/lcltaro999-byte/ong-chu-ban-phone/main/Ong-Chu-Ban-Phone.apk",
-    "size": "6.5 MB",
-    "force": false,
-    "notes": [
-      "Giao diện điện thoại chữ to rõ dễ đọc, hiện gọn đủ 100% không cần cuộn",
-      "Thêm nút đổi trực tiếp 3 mức cỡ giao diện (Lớn / Rất Lớn / Vừa) góc trên màn hình",
-      "Sửa dứt điểm lỗi lặp thông báo cập nhật trên bản Web / PWA"
-    ]
-  },
   "web": {
-    "version": "1.2.0",
-    "url": "https://raw.githubusercontent.com/lcltaro999-byte/ong-chu-ban-phone/main/web/1.2.0.zip",
-    "minApk": 3,
-    "checksum": "5915cf0c965a2d159377fed347b34974849bd717d6ca8381a7f14de89bfe4ef2",
+    "version": "1.2.1",
     "notes": [
-      "Giao diện điện thoại chữ to rõ dễ đọc, hiện gọn đủ 100% không cần cuộn",
-      "Thêm nút đổi trực tiếp 3 mức cỡ giao diện (Lớn / Rất Lớn / Vừa) góc trên màn hình",
-      "Sửa dứt điểm lỗi lặp thông báo cập nhật trên bản Web / PWA"
+      "Đóng bản điện thoại / APK, tối ưu thuần Webgame trên trình duyệt"
     ],
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   }
 }
